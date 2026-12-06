@@ -82,4 +82,4 @@ Do not force-push or discard unrelated work.
 
 Update the usual GamblingDen.zip instead of creating extra version-named ZIP copies.
 Do not install the mod into the live game folder. The user installs it through a mod manager.
-Do not post release notes to Discord or the forum unless the user asks.
+Post each published release on Discord with the workspace script (see Discord release posts in the workspace AGENTS.md). Do not post anything to the forum unless the user asks.

@@ -16,6 +16,9 @@ public class Ids {
     public static final String KEY_TOKENS = "gd_tokens";
     public static final String KEY_PULLS = "gd_pulls";
     public static final String KEY_WINS = "gd_wins";
+    /** Credits paid out as prizes in this save, every game together (a Long). Rule Book - Renewed's Lucky
+     *  Streak reads it; keep the key. */
+    public static final String KEY_CREDITS_WON = "gd_creditsWon";
     public static final String KEY_REELS = "gd_reels";
     public static final String KEY_STAKE = "gd_stake";
 

@@ -1,3 +1,6 @@
+Version 1.7.1 (2026-12-06)
+- Credits won in every game are now counted in the save, so Rule Book - Renewed's Lucky Streak can add 20% to them.
+
 Version 1.7.0 (2026-11-15)
 - Updated for Starsector 0.98.5a.
 

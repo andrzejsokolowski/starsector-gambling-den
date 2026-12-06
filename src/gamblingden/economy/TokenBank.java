@@ -49,6 +49,15 @@ public class TokenBank {
         if (won) set(Ids.KEY_WINS, (int) Math.min(Integer.MAX_VALUE, (long) get(Ids.KEY_WINS) + 1));
     }
 
+    /** Adds credits paid out as a prize to the save's running total (a plain Long, see Ids.KEY_CREDITS_WON). */
+    public static void recordCreditsWon(long amount) {
+        if (amount <= 0) return;
+        Map<String, Object> data = Global.getSector().getPersistentData();
+        Object o = data.get(Ids.KEY_CREDITS_WON);
+        long before = o instanceof Number ? Math.max(0L, ((Number) o).longValue()) : 0L;
+        data.put(Ids.KEY_CREDITS_WON, before > Long.MAX_VALUE - amount ? Long.MAX_VALUE : before + amount);
+    }
+
     public static int getTotalPulls() {
         return get(Ids.KEY_PULLS);
     }

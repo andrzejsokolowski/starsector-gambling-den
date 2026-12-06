@@ -53,6 +53,7 @@ public final class PachinkoWinnings {
             weaponLots.put(amount, weaponLots.getOrDefault(amount, 0L) + 1);
         } else if(category==Category.CREDITS) {
             Global.getSector().getPlayerFleet().getCargo().getCredits().add(amount);
+            TokenBank.recordCreditsWon(amount);
             credits += amount;
         } else {
             if (tokenRoom() < amount) return false;

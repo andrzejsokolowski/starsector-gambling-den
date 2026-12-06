@@ -141,6 +141,7 @@ public class Payout {
                 amountOf(Prize.CREDITS) + (long) missing * creditsPerMissingBlueprint);
         if (granted.credits > 0) {
             cargo.getCredits().add(granted.credits);
+            TokenBank.recordCreditsWon(granted.credits);
             granted.lines.add(group(granted.credits) + " credits"
                     + (missing > 0 ? " (includes " + missing + " unavailable blueprints)" : ""));
         }
