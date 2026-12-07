@@ -22,7 +22,7 @@ public final class PachinkoRound {
             for (int amount : amounts) maximum = Math.max(maximum, amount);
             return maximum;
         }
-        public boolean canBuy() { return maximum() > 0 && TokenBank.getTokens() >= cost; }
+        public boolean canBuy() { return maximum() > 0 && TokenBank.canAfford(cost); }
     }
 
     public final Offer offer;
@@ -81,7 +81,7 @@ public final class PachinkoRound {
         if ((!liveBoard && (current.cost != shown.cost || !java.util.Arrays.equals(current.amounts, shown.amounts)))
                 || shown.maximum() == 0 || !winnings.stockAvailable(shown.category)) return batch;
         long cost = (long) shown.cost * count;
-        if (cost > TokenBank.getTokens()) return batch;
+        if (!TokenBank.canAfford(cost)) return batch;
         for (int i = 0; i < count; i++) batch.add(new PachinkoRound(shown, random, winnings));
         if (!TokenBank.spendTokens((int) cost)) batch.clear();
         return batch;

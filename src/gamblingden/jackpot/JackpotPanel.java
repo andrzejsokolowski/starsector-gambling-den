@@ -75,7 +75,7 @@ public final class JackpotPanel extends BaseCustomUIPanelPlugin {
         for(Btn b:buttons) {
             b.checked=b.action.equals("stake:"+stake);
             b.enabled=b.action.startsWith("stake:")?!spinning:switch(b.action) {
-                case "pull" -> spinning || !pool.isEmpty() && TokenBank.getTokens()>=JackpotGame.costOf(stake);
+                case "pull" -> spinning || !pool.isEmpty() && TokenBank.canAfford(JackpotGame.costOf(stake));
                 case "skip" -> spinning; default -> true;
             };
             if(b.action.equals("pull")) b.label.setText(spinning?"Skip":"Pull - "+JackpotGame.costOf(stake)+" tokens");

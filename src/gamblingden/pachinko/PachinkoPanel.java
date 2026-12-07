@@ -130,7 +130,7 @@ public final class PachinkoPanel extends BaseCustomUIPanelPlugin {
                 long cost = (long) offer.cost * count;
                 button.label.setText(count + (count == 1 ? " ball - " : " balls - ")
                         + cost + (cost == 1 ? " token" : " tokens"));
-                button.enabled = stockAvailable && offer.maximum() > 0 && TokenBank.getTokens() >= cost
+                button.enabled = stockAvailable && offer.maximum() > 0 && TokenBank.canAfford(cost)
                         && pending + count <= PachinkoSwarm.MAX_PENDING;
             } else if (button.action.equals("skip")) button.enabled = running();
             else button.enabled = true;

@@ -1,3 +1,6 @@
+Version 1.8.0 (2026-12-07)
+- Free play for Rule Book - Renewed: while its Lucky Streak golden level is on, every game in the den takes no tokens.
+
 Version 1.7.1 (2026-12-06)
 - Credits won in every game are now counted in the save, so Rule Book - Renewed's Lucky Streak can add 20% to them.
 

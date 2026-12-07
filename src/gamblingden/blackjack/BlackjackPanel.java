@@ -23,7 +23,7 @@ public final class BlackjackPanel extends BaseCustomUIPanelPlugin {
     private static final Color GOLD = new Color(255, 205, 105), DIM = new Color(145, 165, 165);
     private final CardArt cardArt=new CardArt();
     private final BlackjackGame game = new BlackjackGame(new Account() {
-        public int balance() { return TokenBank.getTokens(); }
+        public int balance() { return TokenBank.playableBalance(); }
         public boolean take(int amount) { return TokenBank.spendTokens(amount); }
         public int pay(int amount) { return TokenBank.addTokens(amount); }
     }, new Random());
@@ -101,7 +101,7 @@ public final class BlackjackPanel extends BaseCustomUIPanelPlugin {
                 : game.state()==State.DEALER ? "Dealer's turn" : game.result());
         result.setColor(game.state()==State.RESULT && game.paid()<game.invested() ? new Color(239,125,113) : GOLD);
         betLabel.setText("Bet: "+bet+" tokens"+(!game.playing() && !game.canDeal(bet)
-                ? (TokenBank.getTokens()<bet?"  |  Not enough tokens":"  |  Token balance limit") : ""));
+                ? (!TokenBank.canAfford(bet)?"  |  Not enough tokens":"  |  Token balance limit") : ""));
         arrange(0,game.dealer().cards(),50,128,900,!game.holeRevealed());
         boolean split=game.hands().size()==2;
         for(int i=0;i<2;i++) {

@@ -112,7 +112,7 @@ public final class PinballPanel extends BaseCustomUIPanelPlugin {
             button.checked=a.equals("category:"+category.name()) || a.equals("left")&&(mouseLeft||keyLeft)
                     || a.equals("right")&&(mouseRight||keyRight);
             button.enabled=a.startsWith("category:")?!inRound():switch(a) {
-                case "play" -> inRound()?b.ready():quote.available()&&TokenBank.getTokens()>=quote.cost;
+                case "play" -> inRound()?b.ready():quote.available()&&TokenBank.canAfford(quote.cost);
                 case "nudge" -> inRound()&&b.canNudge();
                 case "drain","collect" -> inRound();
                 case "left","right" -> inRound()&&b.playing()&&!b.tilted();

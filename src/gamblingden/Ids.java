@@ -19,6 +19,9 @@ public class Ids {
     /** Credits paid out as prizes in this save, every game together (a Long). Rule Book - Renewed's Lucky
      *  Streak reads it; keep the key. */
     public static final String KEY_CREDITS_WON = "gd_creditsWon";
+    /** Boolean.TRUE while Rule Book - Renewed's Lucky Streak golden level is on: games take no tokens. Rule Book
+     *  sets and clears it; keep the key. */
+    public static final String KEY_FREE_PLAY = "gd_freePlay";
     public static final String KEY_REELS = "gd_reels";
     public static final String KEY_STAKE = "gd_stake";
 

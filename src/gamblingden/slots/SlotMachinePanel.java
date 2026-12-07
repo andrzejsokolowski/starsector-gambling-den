@@ -323,7 +323,7 @@ public class SlotMachinePanel extends BaseCustomUIPanelPlugin {
         }
 
         pullButton.label.setText("Pull  (" + cost + ")");
-        setState(ACT_PULL, ready && tokens >= cost, false);
+        setState(ACT_PULL, ready && TokenBank.canAfford(cost), false);
         setState(ACT_SKIP, spinning, false);
         setState(ACT_TAKE, offering, false);
         setState(ACT_DOUBLE, offering && held != null && held.canDouble(), false);

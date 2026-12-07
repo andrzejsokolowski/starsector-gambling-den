@@ -17,7 +17,7 @@ public final class PinballGame {
     }
     public static PinballGame buy(PinballSettings.Offer shown,Random random) {
         if(shown==null || !shown.available() || !shown.same(PinballSettings.quote(shown.category))
-                || TokenBank.getTokens()<shown.cost) return null;
+                || !TokenBank.canAfford(shown.cost)) return null;
         PinballGame game=new PinballGame(shown,random);
         return TokenBank.spendTokens(shown.cost)?game:null;
     }

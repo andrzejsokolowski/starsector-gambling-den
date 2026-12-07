@@ -37,9 +37,29 @@ public class TokenBank {
         return paid;
     }
 
-    /** Takes the tokens if they are there. Returns false and takes nothing if they are not. */
+    /** Balance the games see in free play: large, with room left below Integer.MAX_VALUE for payouts. */
+    private static final int FREE_PLAY_BALANCE = 1000000000;
+
+    /** True while the save's free play flag is set (Rule Book - Renewed's Lucky Streak golden level). */
+    public static boolean isFreePlay() {
+        return Boolean.TRUE.equals(Global.getSector().getPersistentData().get(Ids.KEY_FREE_PLAY));
+    }
+
+    /** Whether a game costing this many tokens can start: always in free play. */
+    public static boolean canAfford(long cost) {
+        return isFreePlay() || getTokens() >= cost;
+    }
+
+    /** The balance a game checks its bets against: the tokens, or a large number in free play. */
+    public static int playableBalance() {
+        return isFreePlay() ? Math.max(getTokens(), FREE_PLAY_BALANCE) : getTokens();
+    }
+
+    /** Takes the tokens if they are there. Returns false and takes nothing if they are not. In free play it takes nothing and returns true. */
     public static boolean spendTokens(int amount) {
-        if (amount <= 0 || getTokens() < amount) return false;
+        if (amount <= 0) return false;
+        if (isFreePlay()) return true;
+        if (getTokens() < amount) return false;
         set(Ids.KEY_TOKENS, getTokens() - amount);
         return true;
     }

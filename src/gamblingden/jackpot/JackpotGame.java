@@ -91,7 +91,7 @@ public final class JackpotGame {
     }
     public static Round buy(int stake, Random random) {
         int cost=costOf(stake);
-        if(TokenBank.getTokens()<cost) return null;
+        if(!TokenBank.canAfford(cost)) return null;
         List<Reward> rewards=pool(stake);
         if(rewards.isEmpty()) return null;
         WeightedRandomPicker<Reward> picker=new WeightedRandomPicker<>(random);
